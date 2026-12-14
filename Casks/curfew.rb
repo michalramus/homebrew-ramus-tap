@@ -12,16 +12,13 @@ cask "curfew" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :sequoia"
+  depends_on macos: :sequoia
 
   app "Curfew.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Curfew.app"]
-    system_command "#{appdir}/Curfew.app/Contents/MacOS/Curfew",
-                   args:  ["--install"],
-                   sudo:  true
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/Curfew.app"]
+    run "#{appdir}/Curfew.app/Contents/MacOS/Curfew", args: ["--install"], sudo: true
   end
 
   uninstall launchctl: [
