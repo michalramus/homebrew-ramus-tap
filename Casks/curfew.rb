@@ -1,6 +1,6 @@
 cask "curfew" do
-  version "0.2.0"
-  sha256 "ddab32e3291d1cfd52b00122e8a01889002dfdcbd33dd4693fb0a4377cf2f111"
+  version "0.3.0"
+  sha256 "f20f23e4be7b3bbd3915a1759353b8748c8c92b592d3acdbbf1b8d0271a02726"
 
   url "https://github.com/michalramus/eye-protector/releases/download/v#{version}/Curfew-v#{version}.dmg"
   name "Curfew"
