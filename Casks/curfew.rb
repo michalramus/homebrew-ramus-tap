@@ -22,12 +22,12 @@ cask "curfew" do
   end
 
   uninstall launchctl: [
-              "com.michalramus.curfew.daemon",
               "com.michalramus.curfew.agent",
+              "com.michalramus.curfew.daemon",
             ],
             delete:    [
-              "/Library/LaunchDaemons/com.michalramus.curfew.daemon.plist",
               "/Library/LaunchAgents/com.michalramus.curfew.agent.plist",
+              "/Library/LaunchDaemons/com.michalramus.curfew.daemon.plist",
             ]
 
   zap trash: [
