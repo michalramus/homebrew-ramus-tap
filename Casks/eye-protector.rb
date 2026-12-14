@@ -17,7 +17,7 @@ cask "eye-protector" do
   app "Eye Protector.app"
 
   postflight_steps do
-    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/Eye Protector.app"]
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Eye Protector.app"]
   end
 
   zap trash: [

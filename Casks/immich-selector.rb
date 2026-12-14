@@ -17,7 +17,7 @@ cask "immich-selector" do
   app "immich_selector.app"
 
   postflight_steps do
-    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/immich_selector.app"]
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/immich_selector.app"]
   end
 
   zap trash: [

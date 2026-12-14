@@ -17,8 +17,8 @@ cask "curfew" do
   app "Curfew.app"
 
   postflight_steps do
-    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/Curfew.app"]
-    run "#{appdir}/Curfew.app/Contents/MacOS/Curfew", args: ["--install"], sudo: true
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Curfew.app"]
+    run "{{appdir}}/Curfew.app/Contents/MacOS/Curfew", args: ["--install"], sudo: true
   end
 
   uninstall launchctl: [
