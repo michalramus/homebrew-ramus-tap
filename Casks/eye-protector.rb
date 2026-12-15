@@ -1,6 +1,6 @@
 cask "eye-protector" do
   version "0.3.0"
-  sha256 "fb343f90ee0994ab1618fc1942c5817b30be11a0eb61792532671772ee31a6"
+  sha256 "fb343f90ee0994e5a45022605eab08770c18211c015f93d4716c6f02055d67ac"
 
   url "https://github.com/michalramus/eye-protector/releases/download/v#{version}/EyeProtector-v#{version}.dmg"
   name "Eye Protector"
