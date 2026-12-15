@@ -14,10 +14,10 @@ cask "immich-selector" do
 
   depends_on macos: :monterey
 
-  app "immich_selector.app"
+  app "immich_selector.app", target: "Immich Selector.app"
 
   postflight_steps do
-    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/immich_selector.app"]
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Immich Selector.app"]
   end
 
   zap trash: [
