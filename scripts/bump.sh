@@ -23,6 +23,10 @@ case "$caskName" in
   immich-selector)
     githubRepo="michalramus/immich-selector"
     assetName="Immich.Selector-v${versionNumber}-macos.dmg" ;;
+  shotlister)
+    githubRepo="michalramus/obs-shotlister"
+    armAssetName="shotlister-${versionNumber}-mac-arm64.dmg"
+    intelAssetName="shotlister-${versionNumber}-mac-x64.dmg" ;;
   *)
     echo "unknown cask: $caskName" >&2
     exit 1 ;;
@@ -33,17 +37,35 @@ caskFile="Casks/${caskName}.rb"
 downloadDir="$(mktemp -d)"
 trap 'rm -rf "$downloadDir"' EXIT
 
-gh release download "v${versionNumber}" -R "$githubRepo" -p "$assetName" -D "$downloadDir"
-assetSha="$(shasum -a 256 "$downloadDir/$assetName" | cut -d' ' -f1)"
+# Arch casks have one sha256 per arch: "arm:" and "intel:" lines
+if [[ -n "${armAssetName:-}" ]]; then
+  gh release download "v${versionNumber}" -R "$githubRepo" -p "$armAssetName" -p "$intelAssetName" -D "$downloadDir"
+  armSha="$(shasum -a 256 "$downloadDir/$armAssetName" | cut -d' ' -f1)"
+  intelSha="$(shasum -a 256 "$downloadDir/$intelAssetName" | cut -d' ' -f1)"
 
-if grep -q "^  version \"${versionNumber}\"$" "$caskFile" \
-  && grep -q "^  sha256 \"${assetSha}\"$" "$caskFile"; then
-  echo "$caskName already at $versionNumber"
-  exit 0
+  if grep -q "^  version \"${versionNumber}\"$" "$caskFile" \
+    && grep -q "arm: *\"${armSha}\"" "$caskFile" \
+    && grep -q "intel: \"${intelSha}\"" "$caskFile"; then
+    echo "$caskName already at $versionNumber"
+    exit 0
+  fi
+
+  sed -i '' -E "s/^  version \".*\"$/  version \"${versionNumber}\"/" "$caskFile"
+  sed -i '' -E "s/(arm: +)\"[0-9a-f]+\"/\1\"${armSha}\"/" "$caskFile"
+  sed -i '' -E "s/(intel: )\"[0-9a-f]+\"/\1\"${intelSha}\"/" "$caskFile"
+else
+  gh release download "v${versionNumber}" -R "$githubRepo" -p "$assetName" -D "$downloadDir"
+  assetSha="$(shasum -a 256 "$downloadDir/$assetName" | cut -d' ' -f1)"
+
+  if grep -q "^  version \"${versionNumber}\"$" "$caskFile" \
+    && grep -q "^  sha256 \"${assetSha}\"$" "$caskFile"; then
+    echo "$caskName already at $versionNumber"
+    exit 0
+  fi
+
+  sed -i '' -E "s/^  version \".*\"$/  version \"${versionNumber}\"/" "$caskFile"
+  sed -i '' -E "s/^  sha256 \".*\"$/  sha256 \"${assetSha}\"/" "$caskFile"
 fi
-
-sed -i '' -E "s/^  version \".*\"$/  version \"${versionNumber}\"/" "$caskFile"
-sed -i '' -E "s/^  sha256 \".*\"$/  sha256 \"${assetSha}\"/" "$caskFile"
 
 if ! brew style "$caskFile"; then
   git checkout -- "$caskFile"
